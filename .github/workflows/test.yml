@@ -14,8 +14,6 @@ jobs:
       - uses: dart-lang/setup-dart@v1
       - uses: flutter-actions/setup-flutter@54feb1e258158303e041b9eaf89314dcfbf6d38a
       - uses: bluefireteam/melos-action@b79b63bcd183f823740a7976cbdb4b0fc95a0eb8 # v3.10.0
-        with:
-          melos-version: '8.11.0'
       - name: Run Test Suite
         run: melos run test
       - name: Compile Test Coverage Report
