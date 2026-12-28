@@ -703,8 +703,10 @@ class DeclarationVisitor extends css.Visitor {
   Map<String, Map<String, List<css.Expression>>> getDeclarations(
       css.StyleSheet sheet) {
     for (var element in sheet.topLevels) {
-      if (element.span != null) {
-        _selector = element.span!.text;
+      // At-rules like @media aren't supported, and visiting a media query
+      // reads _currentProperty before any declaration has set it.
+      if (element is css.RuleSet) {
+        _selector = element.span.text;
         element.visit(this);
         if (_result[_selector] != null) {
           _properties.forEach((key, value) {
